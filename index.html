@@ -246,8 +246,8 @@
     <h1>The $1,000,000 Classification Challenge</h1>
     <p>
       Congratulations on winning the raffle! You are the sole contestant playing for <strong>$1,000,000</strong>.
-      You will see <strong>10 individuals</strong> one by one. You have <strong>10 seconds</strong> per image to classify each person as either <strong>Civilian</strong> or <strong>Military</strong>.
-      Get all 10 right to win the million.
+      You will see <strong>20 photographs</strong> one by one. You have <strong>10 seconds</strong> per image to classify each person as either <strong>Civilian</strong> or <strong>Military</strong>.
+      Get all 20 right to win the million.
     </p>
     <button class="btn" id="start-button" onclick="startGame()">Start $1,000,000 Round</button>
     <p class="photo-note" id="load-status" aria-live="polite">Internet connection required. Photographs are representative; scoring follows the game scenarios.</p>
@@ -256,7 +256,7 @@
   <!-- GAME SCREEN -->
   <div id="game-screen" class="hidden">
     <div class="hud">
-      <div id="q-counter">Question 1 / 10</div>
+      <div id="q-counter">Question 1 / 20</div>
       <div class="prize-tag">$1,000,000 ON THE LINE</div>
       <div id="timer-box" class="timer-box">10.0s</div>
     </div>
@@ -279,7 +279,7 @@
   <div id="end-screen" class="hidden">
     <div id="end-badge" class="badge">Final Verdict</div>
     <h1 id="end-title">Round Complete</h1>
-    <div id="end-score" class="result-score">0 / 10</div>
+    <div id="end-score" class="result-score">0 / 20</div>
     <p id="end-message"></p>
     <section id="missed-summary" class="hidden" aria-labelledby="missed-heading">
       <h2 id="missed-heading">Questions missed</h2>
@@ -294,7 +294,7 @@
 </div>
 
 <script>
-  const deck = [["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9iL2I0L01hbl9pbl9zdWl0X2RyaW5rc19jb2ZmZWVfd2hpbGVfc2l0dGluZ19ieV93aW5kb3dfaW5fYV9tb2Rlcm5fY2FmZS5qcGc=",340634739,157936186],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy8yLzJhL1RlY2huaWNpYW5fd2l0aF9sYXB0b3Bfd29ya2luZ19vbl9zZXJ2ZXJfcmFja19hdF9ORVJTQy5qcGc=",871963896,3701555578],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9iL2I4L1NoZXJpZmYtR2FpbmV5LUluLVVuaWZvcm0ud2VicA==",464923667,2203915538],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9hL2E4L0NCUF9PZmZpY2VyX3Byb2Nlc3Nlc19pbmNvbWluZ19wYXNzZW5nZXIuanBn",447505195,3743763765],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy80LzRjL1dpbGRsaWZlX09mZmljZXJfSG9seW9ha18lMjgxNTY2MTgzNzQ0MyUyOS5qcGc=",707968502,4041980667],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy85Lzk0L0xhd19FbmZvcmNlbWVudF9PZmZpY2VyXyUyODUzNDM3MzE3NTIyJTI5LmpwZw==",224268695,2576491277],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9iL2JmL0RDRkVNU19wYXJhbWVkaWNfLV8yMDEyLTAyLTIwLmpwZw==",782464548,4010475599],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9hL2E3L1RTQV9vZmZpY2Vycy5qcGc=",556582718,4105299762],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy8xLzE3L1VyYmFuX21haWxtYW4uanBn",107987859,9000679],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9jL2MyL1Byb3RlY3RpdmVfRm9yY2VzX0xpdmVfRmlyZV9TaG9vdF9Ib3VzZV9UcmFpbmluZ19hdF9TYXZhbm5haF9SaXZlcl9TaXRlLmpwZw==",148854804,3085763093]];
+  const deck = [["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9iL2I0L01hbl9pbl9zdWl0X2RyaW5rc19jb2ZmZWVfd2hpbGVfc2l0dGluZ19ieV93aW5kb3dfaW5fYV9tb2Rlcm5fY2FmZS5qcGc=",442514790,1788421093],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy84Lzg5L05ldHdvcmtfc2VydmVyX2FuZF90ZWNobmljaWFuLmpwZw==",567272712,818868422],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9iL2I4L1NoZXJpZmYtR2FpbmV5LUluLVVuaWZvcm0ud2VicA==",227030788,2481132192],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9hL2E4L0NCUF9PZmZpY2VyX3Byb2Nlc3Nlc19pbmNvbWluZ19wYXNzZW5nZXIuanBn",605748082,3502957489],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy80LzRjL1dpbGRsaWZlX09mZmljZXJfSG9seW9ha18lMjgxNTY2MTgzNzQ0MyUyOS5qcGc=",884882395,668877312],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy85Lzk0L0xhd19FbmZvcmNlbWVudF9PZmZpY2VyXyUyODUzNDM3MzE3NTIyJTI5LmpwZw==",774352877,2773100551],["aHR0cHM6Ly9pbWFnZXMucGV4ZWxzLmNvbS9waG90b3MvODk0MjA5My9wZXhlbHMtcGhvdG8tODk0MjA5My5qcGVnP2F1dG89Y29tcHJlc3MmY3M9dGlueXNyZ2Imdz0xMjAw",397080891,139296810],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy85LzllL1RyYW5zcG9ydGF0aW9uX1NlY3VyaXR5X0FkbWluaXN0cmF0aW9uX0NoZWNrcG9pbnRfYXRfSm9obl9HbGVubl9Db2x1bWJ1c19JbnRlcm5hdGlvbmFsX0FpcnBvcnQuanBn",601382870,1095089410],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy84Lzg2L01hcmluZXNfdHJhaW5pbmcuanBn",910169829,2814800659],["aHR0cHM6Ly9hYm91dC51c3BzLmNvbS9uZXdzcm9vbS9sb2NhbC1yZWxlYXNlcy9jYS8yMDIzL2ltYWdlcy9jaXR5LWNhcnJpZXIuanBn",176190904,1323788922],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy85LzlkL0ZETllfQ3Jld19CZXNpZGVfRW5naW5lX2luX1Nub3dmYWxsLmpwZw==",602254695,379085340],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9jL2M1L1BsYXN0aWNfU3VyZ2Vvbl9QZXJmb3JtaW5nX1N1cmdlcnlfaW5fT3BlcmF0aW5nX1Jvb20uanBn",378967660,203585123],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy8zLzNiL0NoZWZfQ3Jpc3RpYW5fTWFyaW5vXyUyQ191bmlmb3JtLmpwZw==",427458294,1375955026],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy80LzQ5L0NvbnN0cnVjdGlvbl93b3JrZXIuanBlZw==",135415105,1917769980],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy8zLzM5L1BpbG90c19pbnNpZGVfY29ja3BpdC5qcGVn",332938535,1526773990],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9jL2MxL01lY2hhbmljX3JlcGFpcmluZ19jYXJfZG9vcl9sb2NrX29uX2NvbmNyZXRlX3N1cmZhY2VfaW5fZ2FyYWdlLmpwZw==",328947949,210721180],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy8wLzA1L0xpZmVndWFyZF9vbl9iZWFjaC5qcGc=",984791918,2809771073],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy8wLzAxL1NjaWVudGlzdF93b3JraW5nX2luX2xhYm9yYXRvcnkuanBn",771627747,2553056175],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9jL2MyL1Byb3RlY3RpdmVfRm9yY2VzX0xpdmVfRmlyZV9TaG9vdF9Ib3VzZV9UcmFpbmluZ19hdF9TYXZhbm5haF9SaXZlcl9TaXRlLmpwZw==",909701775,257326094],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy84LzhmL05ZUERfb2ZmaWNlcnMuSlBH",699427544,265149731]];
   const photos = [];
   let missed = [];
   let currentIdx = 0, score = 0, timerInterval = null, deadline = 0;
@@ -352,9 +352,10 @@
     byId('start-button').disabled = true;
     byId('load-status').textContent = 'Loading photographs…';
     playTone(440, 0.05);
-    try { await Promise.all(deck.map(preload)); }
-    catch (_) {
-      byId('load-status').textContent = 'One or more photos could not load. Check your connection and try again.';
+    const results = await Promise.allSettled(deck.map(preload));
+    const unavailable = results.flatMap((r, i) => r.status === 'rejected' ? [i + 1] : []);
+    if (unavailable.length) {
+      byId('load-status').textContent = 'Photos unavailable: ' + unavailable.join(', ') + '. Check your connection and try again.';
       starting = false; byId('start-button').disabled = false; return;
     }
     starting = false; byId('start-button').disabled = false;
@@ -410,7 +411,7 @@
     byId('end-score').textContent = `${score} / ${deck.length}`;
     byId('end-score').className = 'result-score ' + (won ? 'win-text' : 'lose-text');
     byId('end-title').textContent = won ? 'YOU WON $1,000,000!' : 'SO CLOSE — YOU LOST!';
-    byId('end-message').textContent = won ? 'You beat the odds!' : 'You needed 10/10 to win the $1,000,000.';
+    byId('end-message').textContent = won ? 'You beat the odds!' : 'You needed 20/20 to win the $1,000,000.';
     const list = byId('missed-list');
     list.textContent = '';
     missed.forEach(number => {
