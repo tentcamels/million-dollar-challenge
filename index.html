@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,7 +24,7 @@
 
   .container {
     width: 100%;
-    max-width: 840px;
+    max-width: 720px;
     background: #1f2937;
     border: 2px solid #374151;
     border-radius: 16px;
@@ -85,6 +84,7 @@
     transform: translateY(1px);
   }
 
+  /* Game Screen */
   .hud {
     display: flex;
     justify-content: space-between;
@@ -139,7 +139,7 @@
     background: #111827;
     border: 2px solid #374151;
     border-radius: 12px;
-    padding: 16px;
+    padding: 28px 20px;
     margin-bottom: 24px;
     min-height: 240px;
     display: flex;
@@ -147,17 +147,14 @@
     align-items: center;
     justify-content: center;
     position: relative;
-    gap: 4px;
   }
 
   .visual-card img {
-    width: 100%;
-    height: clamp(180px, 40vh, 340px);
     max-width: 100%;
+    max-height: 260px;
     border-radius: 8px;
-    margin-bottom: 8px;
-    object-fit: contain;
-    background: #080e1b;
+    margin-bottom: 16px;
+    object-fit: cover;
     border: 1px solid #4b5563;
   }
 
@@ -203,6 +200,7 @@
     display: none !important;
   }
 
+  /* End Screen */
   .result-score {
     font-size: 3.5rem;
     font-weight: 900;
@@ -217,86 +215,46 @@
     color: #ef4444;
   }
 
-  #end-screen .btn {
-    margin-top: 12px;
-  }
-
-  .choice-btn:disabled {
-    opacity: .6;
-    cursor: default;
-  }
-
-  .photo-note {
-    font-size: .82rem;
-    color: #9ca3af;
-    margin: 14px 0 0;
-  }
+  #end-screen .btn { margin-top: 12px; }
+  #missed-summary { margin: 16px 0; padding: 18px; background: #111827; border: 1px solid #374151; border-radius: 12px; }
+  #missed-summary h2 { font-size: 1.1rem; margin-bottom: 12px; }
+  #missed-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; }
+  #missed-list li { padding: 8px 12px; border: 1px solid #ef4444; border-radius: 8px; color: #fca5a5; font-weight: 700; }
+  .choice-btn:disabled { opacity: .6; cursor: default; }
+  .container { max-width: 840px; }
+  .visual-card { padding: 16px; gap: 4px; }
+  .visual-card img { width: 100%; height: clamp(180px, 40vh, 340px); max-height: none; object-fit: contain; background: #080e1b; margin-bottom: 8px; }
+  .photo-note { font-size: .82rem; color: #9ca3af; margin: 14px 0 0; }
 
   @media (max-width: 560px) {
-    body {
-      padding: 10px;
-      align-items: flex-start;
-    }
+    body { padding: 10px; align-items: flex-start; }
+    .container { padding: 16px; }
+    h1 { font-size: 1.75rem; }
+    .hud { font-size: .78rem; gap: 8px; }
+    .timer-box { padding: 5px 8px; }
+    .choice-btn { font-size: 1rem; padding: 16px 8px; }
 
-    .container {
-      padding: 16px;
-    }
-
-    h1 {
-      font-size: 1.75rem;
-    }
-
-    .hud {
-      font-size: .78rem;
-      gap: 8px;
-    }
-
-    .timer-box {
-      padding: 5px 8px;
-    }
-
-    .choice-btn {
-      font-size: 1rem;
-      padding: 16px 8px;
-    }
   }
 </style>
 </head>
 <body>
 
 <div class="container">
-
+  <!-- START SCREEN -->
   <div id="start-screen">
     <div class="badge">1 in 100,000 Raffle Winner</div>
-
     <h1>The $1,000,000 Classification Challenge</h1>
-
     <p>
-      Congratulations on winning the raffle!
-      You are the sole contestant playing for
-      <strong>$1,000,000</strong>.
-
-      You will see <strong>10 individuals</strong>
-      one by one. You have <strong>10 seconds</strong>
-      per image to classify each person as either
-      <strong>Civilian</strong> or
-      <strong>Military</strong>.
-
+      Congratulations on winning the raffle! You are the sole contestant playing for <strong>$1,000,000</strong>.
+      You will see <strong>10 individuals</strong> one by one. You have <strong>10 seconds</strong> per image to classify each person as either <strong>Civilian</strong> or <strong>Military</strong>.
       Get all 10 right to win the million.
     </p>
-
-    <button class="btn" id="start-button" onclick="startGame()">
-      Start $1,000,000 Round
-    </button>
-
-    <p class="photo-note" id="load-status" aria-live="polite">
-      Internet connection required.
-      Photographs are representative; scoring follows the game scenarios.
-    </p>
+    <button class="btn" id="start-button" onclick="startGame()">Start $1,000,000 Round</button>
+    <p class="photo-note" id="load-status" aria-live="polite">Internet connection required. Photographs are representative; scoring follows the game scenarios.</p>
   </div>
 
+  <!-- GAME SCREEN -->
   <div id="game-screen" class="hidden">
-
     <div class="hud">
       <div id="q-counter">Question 1 / 10</div>
       <div class="prize-tag">$1,000,000 ON THE LINE</div>
@@ -312,343 +270,157 @@
     </div>
 
     <div class="choices">
-      <button class="choice-btn btn-civilian" onclick="submitAnswer(0)">
-        Civilian
-      </button>
-
-      <button class="choice-btn btn-military" onclick="submitAnswer(1)">
-        Military
-      </button>
+      <button class="choice-btn btn-civilian" onclick="submitAnswer(0)">Civilian</button>
+      <button class="choice-btn btn-military" onclick="submitAnswer(1)">Military</button>
     </div>
-
   </div>
 
+  <!-- END SCREEN -->
   <div id="end-screen" class="hidden">
     <div id="end-badge" class="badge">Final Verdict</div>
-
     <h1 id="end-title">Round Complete</h1>
-
     <div id="end-score" class="result-score">0 / 10</div>
-
     <p id="end-message"></p>
+    <section id="missed-summary" class="hidden" aria-labelledby="missed-heading">
+      <h2 id="missed-heading">Questions missed</h2>
+      <ul id="missed-list"></ul>
+    </section>
 
-    <button class="btn" onclick="startGame()">
-      Play Again
-    </button>
+
+
+    <button class="btn" onclick="startGame()">Play Again</button>
   </div>
 
 </div>
 
 <script>
-
-  const deck = [
-    ["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9iL2I0L01hbl9pbl9zdWl0X2RyaW5rc19jb2ZmZWVfd2hpbGVfc2l0dGluZ19ieV93aW5kb3dfaW5fYV9tb2Rlcm5fY2FmZS5qcGc=",340634739,157936186],
-    ["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy8yLzJhL1RlY2huaWNpYW5fd2l0aF9sYXB0b3Bfd29ya2luZ19vbl9zZXJ2ZXJfcmFja19hdF9ORVJTQy5qcGc=",871963896,3701555578],
-    ["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9iL2I4L1NoZXJpZmYtR2FpbmV5LUluLVVuaWZvcm0ud2VicA==",464923667,2203915538],
-    ["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9hL2E4L0NCUF9PZmZpY2VyX3Byb2Nlc3Nlc19pbmNvbWluZ19wYXNzZW5nZXIuanBn",447505195,3743763765],
-    ["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy80LzRjL1dpbGRsaWZlX09mZmljZXJfSG9seW9ha18lMjgxNTY2MTgzNzQ0MyUyOS5qcGc=",707968502,4041980667],
-    ["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy85Lzk0L0xhd19FbmZvcmNlbWVudF9PZmZpY2VyXyUyODUzNDM3MzE3NTIyJTI5LmpwZw==",224268695,2576491277],
-    ["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9iL2JmL0RDRkVNU19wYXJhbWVkaWNfLV8yMDEyLTAyLTIwLmpwZw==",782464548,4010475599],
-    ["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9hL2E3L1RTQV9vZmZpY2Vycy5qcGc=",556582718,4105299762],
-    ["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy8xLzE3L1VyYmFuX21haWxtYW4uanBn",107987859,9000679],
-    ["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9jL2MyL1Byb3RlY3RpdmVfRm9yY2VzX0xpdmVfRmlyZV9TaG9vdF9Ib3VzZV9UcmFpbmluZ19hdF9TYXZhbm5haF9SaXZlcl9TaXRlLmpwZw==",148854804,3085763093]
-  ];
-
+  const deck = [["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9iL2I0L01hbl9pbl9zdWl0X2RyaW5rc19jb2ZmZWVfd2hpbGVfc2l0dGluZ19ieV93aW5kb3dfaW5fYV9tb2Rlcm5fY2FmZS5qcGc=",340634739,157936186],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy8yLzJhL1RlY2huaWNpYW5fd2l0aF9sYXB0b3Bfd29ya2luZ19vbl9zZXJ2ZXJfcmFja19hdF9ORVJTQy5qcGc=",871963896,3701555578],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9iL2I4L1NoZXJpZmYtR2FpbmV5LUluLVVuaWZvcm0ud2VicA==",464923667,2203915538],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9hL2E4L0NCUF9PZmZpY2VyX3Byb2Nlc3Nlc19pbmNvbWluZ19wYXNzZW5nZXIuanBn",447505195,3743763765],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy80LzRjL1dpbGRsaWZlX09mZmljZXJfSG9seW9ha18lMjgxNTY2MTgzNzQ0MyUyOS5qcGc=",707968502,4041980667],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy85Lzk0L0xhd19FbmZvcmNlbWVudF9PZmZpY2VyXyUyODUzNDM3MzE3NTIyJTI5LmpwZw==",224268695,2576491277],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9iL2JmL0RDRkVNU19wYXJhbWVkaWNfLV8yMDEyLTAyLTIwLmpwZw==",782464548,4010475599],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9hL2E3L1RTQV9vZmZpY2Vycy5qcGc=",556582718,4105299762],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy8xLzE3L1VyYmFuX21haWxtYW4uanBn",107987859,9000679],["aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9jL2MyL1Byb3RlY3RpdmVfRm9yY2VzX0xpdmVfRmlyZV9TaG9vdF9Ib3VzZV9UcmFpbmluZ19hdF9TYXZhbm5haF9SaXZlcl9TaXRlLmpwZw==",148854804,3085763093]];
   const photos = [];
-
-  let currentIdx = 0;
-  let score = 0;
-  let timerInterval = null;
-  let deadline = 0;
-  let starting = false;
-  let accepting = false;
-
+  let missed = [];
+  let currentIdx = 0, score = 0, timerInterval = null, deadline = 0;
+  let starting = false, accepting = false;
   const byId = id => document.getElementById(id);
   const buttons = () => document.querySelectorAll('.choice-btn');
-
-  function toggleChoices(enabled) {
-    buttons().forEach(b => b.disabled = !enabled);
-  }
-
+  function toggleChoices(enabled) { buttons().forEach(b => b.disabled = !enabled); }
   function signature(value) {
     let h = 2166136261;
-
-    for (let i = 0; i < value.length; i++) {
-      h = Math.imul(h ^ value.charCodeAt(i), 16777619);
-    }
-
+    for (let i = 0; i < value.length; i++) h = Math.imul(h ^ value.charCodeAt(i), 16777619);
     return h >>> 0;
   }
-
   let audioCtx = null;
-
   function playTone(freq, duration, type = "sine") {
     try {
-      const Audio = window.AudioContext || window.webkitAudioContext;
-
-      if (!Audio) return;
-
-      audioCtx = audioCtx || new Audio();
-
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
-
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-
-      osc.type = type;
-
-      osc.frequency.setValueAtTime(
-        freq,
-        audioCtx.currentTime
-      );
-
-      gain.gain.setValueAtTime(
-        0.08,
-        audioCtx.currentTime
-      );
-
-      gain.gain.exponentialRampToValueAtTime(
-        0.0001,
-        audioCtx.currentTime + duration
-      );
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
-
-    } catch (_) {}
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    audioCtx = audioCtx || new Audio();
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+    } catch (_) { /* Sound is optional. */ }
   }
 
   function preload(row, index) {
-
-    if (
-      photos[index] &&
-      photos[index].complete &&
-      photos[index].naturalWidth
-    ) {
-      return Promise.resolve();
-    }
-
+    if (photos[index] && photos[index].complete && photos[index].naturalWidth) return Promise.resolve();
     return new Promise((resolve, reject) => {
-
       const img = new Image();
-
-      const timeout = setTimeout(
-        () => finish(false),
-        12000
-      );
-
+      const timeout = setTimeout(() => finish(false), 12000);
       function finish(ok) {
-        clearTimeout(timeout);
-
-        img.onload = null;
-        img.onerror = null;
-
-        if (ok) {
-          photos[index] = img;
-          resolve();
-        } else {
-          reject(new Error('Photo unavailable'));
-        }
+        clearTimeout(timeout); img.onload = img.onerror = null;
+        if (ok) { photos[index] = img; resolve(); }
+        else reject(new Error('Photo unavailable'));
       }
-
       img.referrerPolicy = 'no-referrer';
       img.onload = () => finish(true);
       img.onerror = () => finish(false);
       img.src = atob(row[0]);
-
     });
   }
-
   async function startGame() {
-
     if (starting) return;
-
-    starting = true;
-    accepting = false;
-
-    clearInterval(timerInterval);
-
+    starting = true; accepting = false; clearInterval(timerInterval);
     byId('end-screen').classList.add('hidden');
     byId('game-screen').classList.add('hidden');
     byId('start-screen').classList.remove('hidden');
-
     byId('start-button').disabled = true;
-
-    byId('load-status').textContent =
-      'Loading photographs…';
-
+    byId('load-status').textContent = 'Loading photographs…';
     playTone(440, 0.05);
-
-    try {
-
-      await Promise.all(deck.map(preload));
-
-    } catch (_) {
-
-      byId('load-status').textContent =
-        'One or more photos could not load. Check your connection and try again.';
-
-      starting = false;
-      byId('start-button').disabled = false;
-
-      return;
+    try { await Promise.all(deck.map(preload)); }
+    catch (_) {
+      byId('load-status').textContent = 'One or more photos could not load. Check your connection and try again.';
+      starting = false; byId('start-button').disabled = false; return;
     }
-
-    starting = false;
-    byId('start-button').disabled = false;
-
-    currentIdx = 0;
-    score = 0;
-
+    starting = false; byId('start-button').disabled = false;
+    currentIdx = 0; score = 0; missed = [];
     byId('start-screen').classList.add('hidden');
     byId('game-screen').classList.remove('hidden');
-
     loadQuestion();
   }
-
   async function loadQuestion() {
-
-    accepting = false;
-    toggleChoices(false);
-
-    clearInterval(timerInterval);
-
-    byId('q-counter').textContent =
-      `Question ${currentIdx + 1} / ${deck.length}`;
-
+    accepting = false; toggleChoices(false); clearInterval(timerInterval);
+    byId('q-counter').textContent = `Question ${currentIdx + 1} / ${deck.length}`;
     const img = byId('q-image');
-
     img.src = photos[currentIdx].src;
-
-    try {
-
-      if (img.decode) await img.decode();
-
-    } catch (_) {
-
+    try { if (img.decode) await img.decode(); }
+    catch (_) {
       byId('game-screen').classList.add('hidden');
       byId('start-screen').classList.remove('hidden');
-
-      byId('load-status').textContent =
-        'Photo unavailable. Restart to retry.';
-
-      return;
+      byId('load-status').textContent = 'Photo unavailable. Restart to retry.'; return;
     }
-
-    accepting = true;
-    toggleChoices(true);
-
+    accepting = true; toggleChoices(true);
     deadline = performance.now() + 10000;
-
     updateTimerDisplay(10);
-
     let lastSecond = 10;
-
     timerInterval = setInterval(() => {
-
-      const left = Math.max(
-        0,
-        (deadline - performance.now()) / 1000
-      );
-
+      const left = Math.max(0, (deadline - performance.now()) / 1000);
       updateTimerDisplay(left);
-
-      if (!left) {
-        submitAnswer(-1);
-        return;
-      }
-
+      if (!left) { submitAnswer(-1); return; }
       const sec = Math.ceil(left);
-
-      if (sec < lastSecond && sec <= 3) {
-        playTone(600, 0.08, 'square');
-      }
-
+      if (sec < lastSecond && sec <= 3) playTone(600, 0.08, 'square');
       lastSecond = sec;
-
     }, 50);
   }
-
   function updateTimerDisplay(left) {
-
-    byId('timer-box').textContent =
-      `${left.toFixed(1)}s`;
-
-    byId('timer-box').classList.toggle(
-      'urgent',
-      left <= 3
-    );
-
-    byId('progress-fill').style.width =
-      `${left * 10}%`;
-
-    byId('progress-fill').style.backgroundColor =
-      left <= 3 ? '#ef4444' : '#10b981';
+    byId('timer-box').textContent = `${left.toFixed(1)}s`;
+    byId('timer-box').classList.toggle('urgent', left <= 3);
+    byId('progress-fill').style.width = `${left * 10}%`;
+    byId('progress-fill').style.backgroundColor = left <= 3 ? '#ef4444' : '#10b981';
   }
-
   function submitAnswer(choice) {
-
     if (!accepting) return;
-
-    accepting = false;
-
-    toggleChoices(false);
-    clearInterval(timerInterval);
-
+    accepting = false; toggleChoices(false); clearInterval(timerInterval);
     const row = deck[currentIdx];
-
-    if (
-      performance.now() < deadline &&
-      choice >= 0 &&
-      signature(row[1] + ':' + choice) === row[2]
-    ) {
-      score++;
-    }
-
+    if (performance.now() < deadline && choice >= 0 && signature(row[1] + ':' + choice) === row[2]) score++;
+    else missed.push(currentIdx + 1);
     playTone(440, 0.1, 'triangle');
-
     currentIdx++;
-
-    if (currentIdx < deck.length) {
-      loadQuestion();
-    } else {
-      endGame();
-    }
+    if (currentIdx < deck.length) loadQuestion(); else endGame();
   }
-
   function endGame() {
-
     byId('game-screen').classList.add('hidden');
     byId('end-screen').classList.remove('hidden');
-
     const won = score === deck.length;
-
-    byId('end-score').textContent =
-      `${score} / ${deck.length}`;
-
-    byId('end-score').className =
-      'result-score ' + (won ? 'win-text' : 'lose-text');
-
-    byId('end-title').textContent =
-      won ? 'YOU WON $1,000,000!' : 'SO CLOSE — YOU LOST!';
-
-    byId('end-message').textContent =
-      won
-        ? 'You beat the odds!'
-        : 'You needed 10/10 to win the $1,000,000.';
-
-    playTone(
-      won ? 880 : 180,
-      0.4,
-      won ? 'sine' : 'sawtooth'
-    );
+    byId('end-score').textContent = `${score} / ${deck.length}`;
+    byId('end-score').className = 'result-score ' + (won ? 'win-text' : 'lose-text');
+    byId('end-title').textContent = won ? 'YOU WON $1,000,000!' : 'SO CLOSE — YOU LOST!';
+    byId('end-message').textContent = won ? 'You beat the odds!' : 'You needed 10/10 to win the $1,000,000.';
+    const list = byId('missed-list');
+    list.textContent = '';
+    missed.forEach(number => {
+      const item = document.createElement('li');
+      item.textContent = `Question ${number}`;
+      list.appendChild(item);
+    });
+    byId('missed-summary').classList.toggle('hidden', missed.length === 0);
+    playTone(won ? 880 : 180, 0.4, won ? 'sine' : 'sawtooth');
   }
-
 </script>
 </body>
 </html>
