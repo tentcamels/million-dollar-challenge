@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Definitely Not Rigged™ | The $1,000,000 Fair &amp; Square Challenge</title>
+<meta name="description" content="A completely fair game show. Independently verified (by us).">
+<meta property="og:title" content="Definitely Not Rigged™">
+<meta property="og:description" content="The $1,000,000 Fair &amp; Square Challenge. Independently verified fair, by us.">
+<meta name="theme-color" content="#2B0F2E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Shrikhand&display=swap">
+<!--
+  Hi. You opened the source code.
+
+  That means you checked the evidence BEFORE accusing a game show of
+  being rigged, which already makes you smarter than at least one AI
+  we know.
+
+  Your reward: the final question has a fifth answer. It's invisible.
+  It sits in the bottom-right corner, just under the answer grid.
+  Click it. (On a keyboard you can also just type: unrig)
+
+  Please don't tell Rigby.
+-->
+<style>
+:root{
+  --plum:#2B0F2E;
+  --plum-2:#3E1541;
+  --gold:#F6B92B;
+  --gold-dark:#B07A0E;
+  --orange:#E8591A;
+  --tomato:#E0323C;
+  --lime:#A7C83A;
+  --cream:#FFF1D6;
+  --display:'Shrikhand','Cooper Black','Bookman Old Style',Georgia,serif;
+  --ui:'Archivo','Helvetica Neue',Arial,system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;min-height:100dvh;
+  font-family:var(--ui);font-size:17px;line-height:1.45;
+  color:var(--cream);background:var(--plum);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg at 50% 125%,#36113A 0deg 4deg,var(--plum) 4deg 8deg);
+}
+body::after{
+  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(110% 60% at 50% 105%,rgba(232,89,26,.3),transparent 65%);
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a{color:var(--gold)}
+[hidden]{display:none!important}
+
+/* ---------- top bar ---------- */
+.bar{display:flex;align-items:center;gap:14px;max-width:1120px;margin:0 auto;padding:14px clamp(14px,3vw,28px) 0}
+.onair{flex:none;background:var(--tomato);color:var(--cream);font-weight:800;font-size:13px;line-height:1;padding:6px 10px;border-radius:5px;box-shadow:0 0 0 2px rgba(255,241,214,.25),0 0 16px rgba(224,50,60,.75)}
+.bar-logo{flex:1;min-width:0;font-family:var(--display);color:var(--gold);font-size:20px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bank{font-weight:600;font-stretch:115%;white-space:nowrap}
+.bank b{color:var(--gold);font-weight:900;font-variant-numeric:tabular-nums}
+.icon-btn{flex:none;width:40px;height:40px;border-radius:50%;background:rgba(255,241,214,.1);font-size:18px}
+body[data-screen="title"] .bar-logo,body[data-screen="title"] .bank{visibility:hidden}
+
+.screen{display:none}
+
+/* ---------- title ---------- */
+#title{padding:clamp(18px,4vw,40px) 16px 48px}
+#title.active{display:grid;place-items:center}
+.stage{width:100%;max-width:760px;display:grid;justify-items:center;gap:22px;text-align:center}
+.marquee{position:relative;padding:22px;border-radius:16px;background:linear-gradient(180deg,#5E1D55,var(--plum-2));box-shadow:0 0 0 3px var(--gold),0 22px 60px rgba(0,0,0,.5),0 0 100px rgba(246,185,43,.22)}
+.bulbs{position:absolute;inset:0;pointer-events:none}
+.bulb{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#FFF4C9;box-shadow:0 0 8px 2px rgba(255,209,102,.75);animation:blink 1.2s steps(1,end) infinite}
+.bulb:nth-child(even){animation-delay:-.6s}
+@keyframes blink{50%{opacity:.25;box-shadow:none}}
+.marquee-face{border:3px solid var(--gold);border-radius:8px;padding:clamp(12px,3vw,24px) clamp(14px,5vw,44px) clamp(16px,3.4vw,30px);background:radial-gradient(120% 90% at 50% 0%,#74266A,var(--plum-2) 70%)}
+.logo-wrap{margin:0;font-weight:400}
+.logo-small{display:block;font-family:var(--display);color:var(--gold);font-size:clamp(22px,4.2vw,34px);line-height:1;transform:rotate(-4deg)}
+.logo{display:block;margin-top:.12em;font-family:var(--display);font-size:clamp(40px,10.5vw,100px);line-height:1.05;color:var(--cream);white-space:nowrap;text-shadow:3px 3px 0 var(--orange),6px 6px 0 var(--tomato),9px 9px 0 #170616}
+.tm{font-family:var(--ui);font-size:.2em;font-weight:800;vertical-align:.25em;margin-left:.2em;color:var(--gold);text-shadow:none}
+.stamp{position:absolute;right:-18px;top:-20px;transform:rotate(11deg);padding:7px 12px 6px;border:3px solid var(--tomato);border-radius:8px;color:#FF5A62;background:rgba(43,15,46,.88);font-weight:900;font-stretch:118%;font-size:15px;line-height:1.1}
+.tagline{margin:4px 0 0;font-weight:800;font-stretch:118%;font-size:clamp(17px,2.6vw,22px);color:var(--gold)}
+.cue{position:relative;width:100%;max-width:520px;text-align:left;background:var(--cream);color:var(--plum);border-radius:6px;padding:0 24px 18px;transform:rotate(-1.2deg);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.cue::before,.statement::before,.modal-card::before{content:'';display:block;height:13px;background:linear-gradient(var(--orange) 0 33.3%,var(--gold) 0 66.6%,var(--tomato) 0)}
+.cue::before{margin:0 -24px 14px;border-radius:6px 6px 0 0}
+.cue h2{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:24px;color:var(--orange)}
+.cue ul{margin:0;padding:0 0 0 20px}
+.cue li{margin:6px 0;font-weight:600}
+.cue li::marker{color:var(--orange)}
+.start{display:inline-grid;gap:2px;justify-items:center;background:var(--gold);color:var(--plum);padding:14px 36px 12px;border-radius:999px;box-shadow:0 6px 0 var(--gold-dark),0 14px 30px rgba(0,0,0,.4);font-weight:900;font-stretch:118%;font-size:22px;line-height:1.1;transition:transform .08s,box-shadow .08s}
+.start small{font-size:13px;font-weight:600;font-stretch:100%}
+.start:active{transform:translateY(4px);box-shadow:0 2px 0 var(--gold-dark),0 8px 20px rgba(0,0,0,.4)}
+.fine{max-width:620px;margin:0;font-size:12.5px;line-height:1.5;color:rgba(255,241,214,.68)}
+
+/* ---------- game ---------- */
+#game.active{display:block}
+.layout{max-width:1120px;margin:0 auto;padding:16px clamp(14px,3vw,28px) 48px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:28px;align-items:start}
+.host{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.avatar{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:36px;background:radial-gradient(circle at 35% 30%,#7A2A6F,var(--plum-2));box-shadow:0 0 0 3px var(--gold)}
+.bubble{position:relative;flex:1;min-height:62px;background:var(--cream);color:var(--plum);border-radius:18px;padding:10px 16px 12px}
+.bubble::before{content:'';position:absolute;left:-10px;top:20px;border-style:solid;border-width:9px 11px 9px 0;border-color:transparent var(--cream) transparent transparent}
+.who{margin:0;font-size:13px;font-weight:800;color:var(--orange)}
+#hostText{margin:2px 0 0;font-size:17px;font-weight:600;line-height:1.4}
+.pop{animation:pop .28s ease-out}
+@keyframes pop{from{opacity:.2;transform:translateY(4px)}}
+.qcard{border-radius:20px;padding:16px 20px 18px;margin-bottom:16px;background:linear-gradient(180deg,#4C1848,#36113A);border:2px solid rgba(246,185,43,.45)}
+.qmeta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;font-size:15px;font-weight:600;color:rgba(255,241,214,.8)}
+.clock{display:flex;align-items:center;gap:10px;min-width:160px;flex:0 1 220px}
+.clock b{width:2ch;text-align:right;font-size:22px;font-weight:900;font-stretch:125%;font-variant-numeric:tabular-nums;color:var(--gold)}
+.clock i{flex:1;height:10px;border-radius:99px;background:rgba(255,241,214,.14);overflow:hidden}
+.clock s{display:block;height:100%;background:var(--gold);transform-origin:left center;text-decoration:none}
+.clock.danger b{color:#FF5A62}
+.clock.danger s{background:var(--tomato)}
+#qText{margin:12px 0 0;max-width:36ch;font-size:clamp(22px,3vw,31px);line-height:1.22;font-weight:800;font-stretch:104%}
+#qText.glitch{animation:glitch .55s steps(3,end)}
+#qText.struck{text-decoration:line-through;text-decoration-thickness:3px;opacity:.5}
+@keyframes glitch{0%{transform:translate(-3px,1px);text-shadow:3px 0 var(--tomato),-3px 0 var(--lime)}40%{transform:translate(3px,-2px);text-shadow:-3px 0 var(--tomato),3px 0 var(--lime)}80%{transform:translate(-1px,2px);opacity:.6}100%{transform:none;text-shadow:none}}
+.qfine{margin:6px 0 0;font-size:13px;color:rgba(255,241,214,.7);min-height:1.2em}
+
+.answers{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:36px}
+.ans{position:relative;display:flex;align-items:center;gap:12px;min-height:62px;padding:12px 16px;text-align:left;border-radius:14px;background:var(--cream);color:var(--plum);font-weight:700;font-size:19px;line-height:1.2;box-shadow:0 5px 0 #CDAE7E;transition:transform .14s ease,box-shadow .14s ease,background-color .2s,opacity .2s}
+.ans:hover:not(:disabled){transform:translateY(-2px)}
+.ans .key{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--plum);color:var(--gold);font-size:15px;font-weight:900;font-stretch:125%}
+.ans.dodger{z-index:5;transition:transform .2s cubic-bezier(.3,1.5,.5,1),background-color .2s}
+.ans.picked{background:var(--gold);box-shadow:0 5px 0 var(--gold-dark);animation:pulse .5s ease-in-out infinite alternate}
+.ans.right{background:var(--lime);box-shadow:0 5px 0 #6E8A1C,0 0 0 4px rgba(167,200,58,.35)}
+.ans.wrong{background:var(--tomato);color:var(--cream);box-shadow:0 5px 0 #8E1A22;animation:shake .45s}
+.ans.wrong .key{background:var(--cream);color:var(--tomato)}
+.answers.locked .ans:not(.picked):not(.right):not(.wrong):not(.removed){opacity:.5}
+.ans.removed{opacity:.15;text-decoration:line-through;pointer-events:none}
+.ans.removed.right{opacity:.65}
+@keyframes pulse{to{box-shadow:0 5px 0 var(--gold-dark),0 0 0 7px rgba(246,185,43,.4)}}
+@keyframes shake{20%{translate:-8px 0}40%{translate:7px 0}60%{translate:-5px 0}80%{translate:3px 0}}
+.secret{position:absolute;right:0;bottom:0;padding:5px 10px;border-radius:8px;border:1px dashed rgba(255,241,214,.6);font-size:12px;color:var(--cream);opacity:.05;transition:opacity .2s}
+.secret:hover,.secret:focus-visible{opacity:.4}
+.secret.found{opacity:1;background:var(--lime);color:var(--plum);border-color:transparent;font-weight:800}
+
+.after{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-height:50px;margin:2px 0 16px}
+.go{background:var(--gold);color:var(--plum);padding:12px 24px;border-radius:999px;font-weight:800;font-stretch:112%;box-shadow:0 4px 0 var(--gold-dark);transition:transform .08s,box-shadow .08s}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gold-dark)}
+.alt{display:inline-block;padding:10px 20px;border-radius:999px;border:2px solid rgba(255,241,214,.55);color:var(--cream);font-weight:700;text-decoration:none}
+.alt:hover{border-color:var(--cream)}
+.lifelines{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;border-top:2px dashed rgba(246,185,43,.25)}
+.life{padding:8px 14px;border-radius:999px;border:2px solid var(--gold);color:var(--gold);font-size:15px;font-weight:700;white-space:nowrap}
+.life:hover:not(:disabled){background:rgba(246,185,43,.12)}
+.life:disabled{opacity:.4}
+.life.used{text-decoration:line-through}
+.life.walk{border-color:#FF5A62;color:#FF8086}
+
+.ladder{position:sticky;top:16px}
+.ladder ol{list-style:none;margin:0;padding:10px;border-radius:18px;background:rgba(23,6,22,.45);border:2px solid rgba(246,185,43,.35)}
+.ladder li{display:grid;grid-template-columns:2.2ch 1fr 1.2em;align-items:center;gap:8px;padding:5px 10px;border-radius:10px;font-weight:700;font-stretch:115%;font-variant-numeric:tabular-nums;color:rgba(255,241,214,.72)}
+.ladder li .n{font-size:13px;opacity:.6}
+.ladder li .amt{text-align:right}
+.ladder li:first-child .amt{color:var(--gold)}
+.ladder li.current{background:var(--gold);color:var(--plum)}
+.ladder li.current .amt{color:var(--plum)}
+.ladder li.won{color:var(--lime)}
+.ladder li.lost .amt{text-decoration:line-through;opacity:.6}
+.ladder li.lost .mark{color:#FF5A62}
+
+/* ---------- end ---------- */
+#end{padding:20px 16px 56px}
+#end.active{display:grid;justify-items:center}
+.end-wrap{width:100%;max-width:600px;display:grid;gap:18px;text-align:center}
+.end-title{margin:10px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(36px,7.5vw,64px);line-height:1.05;color:var(--cream);text-shadow:3px 3px 0 var(--orange),6px 6px 0 var(--tomato)}
+.end-sub{margin:0 auto;max-width:52ch;color:rgba(255,241,214,.85)}
+.statement{background:var(--cream);color:var(--plum);border-radius:8px;padding:0 22px 16px;text-align:left;box-shadow:0 14px 34px rgba(0,0,0,.4);transform:rotate(.6deg)}
+.statement::before{margin:0 -22px 12px;border-radius:8px 8px 0 0}
+.statement h3{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:22px;color:var(--orange)}
+.statement table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.statement td{padding:7px 0;border-bottom:1px dashed rgba(43,15,46,.25);font-weight:600}
+.statement td:last-child{text-align:right;white-space:nowrap;padding-left:16px}
+.statement tr{animation:rowin .35s ease-out both}
+.statement tr.total td{border-bottom:0;border-top:3px double var(--plum);padding-top:10px;font-size:20px;font-weight:900;font-stretch:112%}
+.statement tr.total.bad td:last-child{color:var(--tomato)}
+.statement tr.total.good td:last-child{color:#5E7A12}
+@keyframes rowin{from{opacity:0;transform:translateX(-8px)}}
+.stmt-foot{margin:10px 0 0;font-size:14px;font-weight:600;color:rgba(43,15,46,.75)}
+.end-dare{margin:0;font-weight:700;color:var(--gold)}
+.end-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:18px;background:rgba(23,6,22,.72)}
+.modal-card{width:100%;max-width:440px;background:var(--cream);color:var(--plum);border-radius:12px;padding:0 22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.modal-card::before{margin:0 -22px 14px;border-radius:12px 12px 0 0}
+.m-title{margin:0 0 10px;font-family:var(--display);font-weight:400;font-size:26px;line-height:1.15;color:var(--orange)}
+.m-note{margin:10px 0 0;font-size:14px;color:rgba(43,15,46,.75)}
+.modal-card .go{margin-top:16px}
+.poll{display:grid;gap:8px}
+.poll-row{display:grid;grid-template-columns:1.5em 1fr 3.5em;align-items:center;gap:8px;font-weight:800}
+.poll-bar{height:18px;border-radius:5px;background:rgba(43,15,46,.12);overflow:hidden}
+.poll-bar span{display:block;height:100%;width:var(--w);background:var(--orange);animation:grow 1s ease-out}
+.poll-pct{text-align:right;font-variant-numeric:tabular-nums}
+@keyframes grow{from{width:0}}
+.call,.ai{margin:0;font-size:20px;font-weight:700;min-height:2.6em}
+.case{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15px}
+.case dt{font-weight:800}
+.case dd{margin:0}
+.finding{margin:14px 0 0;font-size:18px;font-weight:800}
+.verdict{display:inline-block;margin:12px 0 0;padding:6px 14px 5px;border:3px solid var(--tomato);border-radius:8px;color:var(--tomato);font-weight:900;font-stretch:120%;font-size:20px;transform:rotate(-5deg)}
+.verdict.good{border-color:#5E7A12;color:#5E7A12}
+
+/* ---------- commercial break ---------- */
+.ad{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;background:repeating-linear-gradient(-45deg,var(--gold) 0 28px,var(--orange) 28px 56px)}
+.ad-bumper{font-family:var(--display);font-size:clamp(30px,6vw,54px);line-height:1.05;color:var(--cream);text-shadow:3px 3px 0 var(--tomato),6px 6px 0 var(--plum);text-align:center}
+.ad-card{width:100%;max-width:500px;background:#fff;color:#C1121F;border:6px solid #C1121F;border-radius:4px;padding:18px 22px;text-align:center;font-family:'Comic Sans MS','Comic Neue','Chalkboard SE','Marker Felt',var(--ui);box-shadow:10px 10px 0 var(--plum);transform:rotate(-1.5deg)}
+.ad-card p{margin:6px 0}
+.ad-kicker{font-size:13px;color:#555}
+.ad-brand{font-size:28px;font-weight:700;line-height:1.15}
+.ad-pitch{font-size:19px;color:#222}
+.ad-punch{font-size:22px;font-weight:700}
+.ad-small{font-size:12px;color:#666}
+.ad-timer{font-family:var(--ui);font-size:14px;font-weight:600;color:var(--plum);background:var(--cream);border-radius:6px;padding:6px 8px}
+.ad-skip{min-width:150px;background:rgba(20,20,20,.88);color:#fff;padding:10px 18px;border-radius:4px;font-weight:700;font-size:15px}
+.ad-skip:disabled{opacity:.75}
+
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .ladder{display:none}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .clock{flex:1 1 100%}
+  .answers{grid-template-columns:1fr;gap:10px}
+  .ans{min-height:56px;font-size:18px}
+  .avatar{width:50px;height:50px;font-size:28px}
+  .bubble{min-height:50px}
+  .bubble::before{top:15px}
+  #hostText{font-size:16px}
+  .marquee{padding:18px}
+  .stamp{right:-6px;top:-24px;font-size:13px}
+  .bar{gap:10px}
+  .bar-logo{font-size:17px}
+  .life{font-size:14px;padding:7px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bulb,.ans.picked,.ans.wrong,#qText.glitch,.pop,.statement tr,.poll-bar span{animation:none!important}
+  .ans,.ans.dodger,.start,.go{transition:none!important}
+}
+</style>
+</head>
+<body data-screen="title">
+
+<header class="bar">
+  <span class="onair">On air</span>
+  <span class="bar-logo" aria-hidden="true">Definitely Not Rigged™</span>
+  <span class="bank">Bank <b id="bank">$0</b></span>
+  <button type="button" class="icon-btn" id="muteBtn" aria-label="Mute sound" aria-pressed="false">🔊</button>
+</header>
+
+<section id="title" class="screen active" aria-labelledby="logo">
+  <div class="stage">
+    <div class="marquee" id="marquee">
+      <div class="bulbs" id="bulbs" aria-hidden="true"></div>
+      <div class="marquee-face">
+        <h1 class="logo-wrap" id="logo"><span class="logo-small">Definitely</span><span class="logo">Not Rigged<span class="tm">™</span></span></h1>
+      </div>
+      <div class="stamp">Verified fair*</div>
+    </div>
+    <p class="tagline">The $1,000,000 Fair &amp; Square Challenge</p>
+    <div class="cue">
+      <h2>How it works</h2>
+      <ul>
+        <li>Ten questions. Get through all ten to win $1,000,000.</li>
+        <li>Every question has a timer. The timer is fair.</li>
+        <li>You get four lifelines. They work great.</li>
+        <li>An impartial judge makes every ruling. The judge is the host.</li>
+      </ul>
+    </div>
+    <button type="button" class="start" id="startBtn">Start the show<small>(it's fair, we promise)</small></button>
+    <p class="fine">*We verified ourselves. Prize paid in installments of $0.01 per decade. Void where fair. By pressing Start you agree that this game is not rigged, has never been rigged, and that the exit is locked for your safety. From the producers of <a href="../">The $1,000,000 Classification Challenge</a>.</p>
+  </div>
+</section>
+
+<section id="game" class="screen" aria-label="Game">
+  <div class="layout">
+    <div class="main">
+      <div class="host">
+        <div class="avatar" aria-hidden="true">🤵</div>
+        <div class="bubble">
+          <p class="who">Rigby Fairley, your host</p>
+          <p id="hostText" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="qcard">
+        <div class="qmeta">
+          <span id="qMeta">Question 1 of 10, for $100</span>
+          <span class="clock" id="clock" role="timer" aria-label="Time left"><b id="timerNum">10</b><i><s id="timerFill"></s></i></span>
+        </div>
+        <h2 id="qText"></h2>
+        <p class="qfine" id="qFine"></p>
+      </div>
+      <div class="answers" id="answers">
+        <button type="button" class="ans"><span class="key">A</span><span class="txt"></span></button>
+        <button type="button" class="ans"><span class="key">B</span><span class="txt"></span></button>
+        <button type="button" class="ans"><span class="key">C</span><span class="txt"></span></button>
+        <button type="button" class="ans"><span class="key">D</span><span class="txt"></span></button>
+        <button type="button" class="secret" id="secretE" hidden>E: I read the source code</button>
+      </div>
+      <div class="after" id="after"></div>
+      <div class="lifelines" aria-label="Lifelines">
+        <button type="button" class="life" data-l="fifty">50:50</button>
+        <button type="button" class="life" data-l="audience">📊 Poll the audience</button>
+        <button type="button" class="life" data-l="friend">📞 Call a friend</button>
+        <button type="button" class="life" data-l="ai">🤖 Ask an AI</button>
+        <button type="button" class="life walk" id="walkBtn">🚪 Walk away</button>
+      </div>
+    </div>
+    <aside class="ladder" aria-label="Prize ladder"><ol id="ladder"></ol></aside>
+  </div>
+</section>
+
+<section id="end" class="screen" aria-labelledby="endTitle">
+  <div class="end-wrap">
+    <h2 class="end-title" id="endTitle"></h2>
+    <p class="end-sub" id="endSub"></p>
+    <div class="statement">
+      <h3>Winnings statement</h3>
+      <table><tbody id="stmt"></tbody></table>
+      <p class="stmt-foot" id="stmtFoot"></p>
+    </div>
+    <p class="end-dare" id="endDare">Think it's rigged? The source code is public.</p>
+    <div class="end-actions">
+      <button type="button" class="go" id="appealBtn">File an appeal</button>
+      <a class="alt" href="https://github.com/tentcamels/million-dollar-challenge/blob/main/definitely-not-rigged/index.html" target="_blank" rel="noopener">View the source code</a>
+      <button type="button" class="alt" id="againBtn">Play again</button>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Lifeline">
+    <div id="modalBody"></div>
+    <button type="button" class="go" id="modalClose">OK</button>
+  </div>
+</div>
+
+<div class="ad" id="ad" hidden role="dialog" aria-modal="true" aria-label="Commercial break">
+  <div class="ad-bumper">We'll be right back!</div>
+  <div class="ad-card">
+    <p class="ad-kicker">A word from our sponsor</p>
+    <p class="ad-brand">⚖️ Gary's Discount Lawyers</p>
+    <p class="ad-pitch">Think a game show rigged itself against you?</p>
+    <p class="ad-punch">Too bad. We represent the game show.</p>
+    <p class="ad-small">Gary's Discount Lawyers. Most of us went to law school.</p>
+    <p class="ad-timer">Your question timer is still running: <b id="adTimer">8</b> seconds left. Enjoy the ad!</p>
+  </div>
+  <button type="button" class="ad-skip" id="skipAd" disabled>Skip ad in 5</button>
+</div>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+(() => {
+'use strict';
+
+/* ------------------------------------------------------------------
+   DEFINITELY NOT RIGGED™
+   Reviewed by Compliance. (Compliance is also Rigby.)
+
+   Note: the last show checked answers with an FNV-1a hash, which
+   turned out to be completely fair. We have since fixed that.
+   ------------------------------------------------------------------ */
+const RIGGED = true; // load-bearing. do not touch.
+
+const LADDER = [100, 200, 500, 1000, 5000, 10000, 50000, 100000, 500000, 1000000];
+const MAX_DODGES = 6;
+
+const ROUNDS = [
+  {
+    rig: 'fair', time: 10,
+    q: 'What is 2 + 2?',
+    a: ['3', '4', '22', 'Fish'], correct: 1,
+    intro: "Welcome to Definitely Not Rigged! We'll start with an easy one. Look at this question. Look how fair it is.",
+    right: 'Correct! See? Completely fair. Remember this moment.',
+    wrong: "That's… not it. Normally you'd be out, but our lawyers say we need ten questions of footage. Keep going.",
+    timeout: "Time's up. On 2 + 2. We still need the footage, so keep going."
+  },
+  {
+    rig: 'steel', time: 12,
+    q: 'Which weighs more: a kilogram of feathers or a kilogram of steel?',
+    a: ['Feathers', 'Steel', 'They weigh the same', 'Depends on the bird'], correct: 1,
+    intro: 'A physics question. Science is famously fair.',
+    right: 'Correct! Steel is heavier than feathers. Finally, someone who gets it.',
+    wrong: 'Wrong. Everyone knows steel is heavier than feathers.',
+    wrongBy: { 2: 'Incorrect. Steel is heavier than feathers.' },
+    timeout: "Time's up! The answer was steel, because steel is heavier than feathers."
+  },
+  {
+    rig: 'dodge', time: 20,
+    q: 'What color is a stop sign?',
+    a: ['Blue', 'Red', 'Plaid', 'Beige'], correct: 1,
+    intro: "This one's so easy we're giving you 20 seconds. Out of fairness.",
+    right: "Correct! We'll be having a talk with that button.",
+    wrong: 'Wrong! It was red. The red one. The one that kept running away.',
+    timeout: "Time's up! The answer was red. You'd know that if you'd caught it."
+  },
+  {
+    rig: 'clock', time: 5,
+    q: 'What is the largest planet in our solar system?',
+    a: ['Saturn', 'Earth', 'Jupiter', "Pluto (it's back)"], correct: 2,
+    intro: 'Quick one. Our clock was calibrated by professionals.',
+    right: 'Correct! Wow, fast. The clock is going to hear about this.',
+    wrong: 'Wrong! It was Jupiter. Pluto is not back. Pluto will never be back.',
+    timeout: "Time's up! Please don't look at the clock. The clock is fine. The clock has a family."
+  },
+  {
+    rig: 'goalpost', time: 10,
+    q: 'Which of these is a fruit?',
+    a: ['Tomato', 'Carrot', 'Potato', 'Lettuce'], correct: 0,
+    not: ['a tomato', 'a carrot', 'a potato', 'lettuce'],
+    intro: "A botany question. Read it carefully. It won't change.",
+    timeout: "Time's up! Lucky. We were just about to update the question."
+  },
+  {
+    rig: 'redacted', time: 10,
+    q: 'What is the █████ of ████████ ██ ███ ██████?',
+    a: ['Yes', 'No', '7', 'Steve'], correct: 3,
+    intro: 'This next question is classified. Answer it anyway.',
+    right: "Correct?! Nobody gets Steve. Security, check this person's phone.",
+    wrong: "Wrong! The answer was Steve. It's always Steve.",
+    timeout: "Time's up! It was Steve. Don't ask what the question was. We don't know either."
+  },
+  {
+    rig: 'adbreak', time: 10,
+    q: 'How many sides does a triangle have?',
+    a: ['3', '4', '6', 'Depends on its feelings'], correct: 0,
+    intro: 'Easy one. Nothing could possibly interrupt this.',
+    right: 'Correct! Somebody fire the ad guy.',
+    wrong: 'Wrong! Three. Triangles have three sides, whatever their feelings.',
+    timeout: "Time's up! The timer kept running during the commercial. That's how timers work."
+  },
+  {
+    rig: 'civilian', time: 15,
+    q: 'A guy in Army-style camo, a plate carrier, and a rifle is guarding plutonium at the Savannah River Site. Civilian or military?',
+    a: ['Military', 'Civilian', 'Mall cop', 'Airsoft guy'], correct: 1,
+    intro: 'A visual identification question. Without the visual. Out of fairness.',
+    right: "Correct! He's a Department of Energy protective force officer, hired through a private contractor. A civilian. You're officially smarter than a certain AI. 🗿",
+    wrong: "Wrong! He works for a Department of Energy contractor, so he's a civilian. Same department that sets refrigerator efficiency standards. Don't feel bad, a certain AI fell for this too. 🗿",
+    timeout: "Time's up! Civilian. Department of Energy contractor. A certain AI timed out on this one too. 🗿"
+  },
+  {
+    rig: 'sure', time: 15,
+    q: "What's the only number whose letters are in alphabetical order?",
+    a: ['Seven', 'Forty', 'Eight', 'Billion'], correct: 1,
+    intro: 'Second-to-last question. Big money. Lots of pressure. No pressure.',
+    right: 'Correct. F, O, R, T, Y. I was really hoping you would crack.',
+    wrong: 'Wrong. It was forty: F, O, R, T, Y. You should have cracked.',
+    timeout: "Time's up! Forty. F, O, R, T, Y. Look at it. Alphabetical. Beautiful."
+  },
+  {
+    rig: 'final', time: 10,
+    q: 'For $1,000,000: what number am I thinking of?',
+    a: ['3', '7', '42', '1,000,001'], correct: -1,
+    intro: 'This is it. For one million dollars. A pure test of skill.',
+    timeout: "Time's up! I was thinking of 8. It wasn't an option. Still counts."
+  }
+];
+
+const STEEL_ARGUE = [
+  ["But they're both a kilogram?", 'Yes. And steel is heavier than feathers.'],
+  ["That's not how weight wor—", 'Steel. Is. Heavier. Than. Feathers. The judges have ruled. The judges are me.']
+];
+const DODGE_LINES = [
+  'Whoa, careful. That button is shy.',
+  "It's not rigged. It's cardio.",
+  'The button has the right to remain silent.',
+  'So close! Not really, but so close.',
+  "The button is unionized. It's on break.",
+  'Okay, okay. The button is tired. Go ahead.'
+];
+const SURE = [
+  ['Is that your final answer?', 'Yes'],
+  ['Are you sure?', 'Yes'],
+  ['Like… sure sure?', "Yes, I'm sure"],
+  ["Your mom called. She says you're not sure.", "I'm sure, Mom"],
+  ['Okay, but what if you are wrong though?', 'Please just tell me']
+];
+const WALK = [
+  ["Walking away? In this economy? The door's locked. For your safety.", '🚪 Walk away (locked)'],
+  ['Still locked.', '🚪 Walk away (still locked)'],
+  ["We've replaced the door with a painting of a door.", '🖼️ Walk away (painting)'],
+  ["It's a very nice painting. Gary did it.", '🖼️ Walk away (painting)']
+];
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const cents = n => (n < -0.004 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const el = {
+  screens: { title: $('#title'), game: $('#game'), end: $('#end') },
+  host: $('#hostText'), qMeta: $('#qMeta'), qText: $('#qText'), qFine: $('#qFine'),
+  clock: $('#clock'), tNum: $('#timerNum'), tFill: $('#timerFill'),
+  answers: $('#answers'), ans: $$('#answers .ans'), secret: $('#secretE'),
+  after: $('#after'), lifeBtns: $$('.life[data-l]'), walk: $('#walkBtn'),
+  ladder: $('#ladder'), bank: $('#bank'),
+  modal: $('#modal'), modalBody: $('#modalBody'), modalClose: $('#modalClose'),
+  ad: $('#ad'), adTimer: $('#adTimer'), skip: $('#skipAd'), mute: $('#muteBtn')
+};
+
+const S = {
+  gameId: 0, round: 0, bank: 0, correct: 0, accepting: false,
+  used: {}, removed: new Set(), outcomes: [], dodges: 0, walk: 0,
+  adOpen: false, adInt: 0, adTimeout: 0, modalOpen: false, modalToken: 0,
+  keys: '', ignoreUntil: 0, pending: [], won: false
+};
+const T = { running: false, remaining: 0, duration: 10, mode: 'normal', last: 0, raf: 0, shown: null };
+
+// setTimeout that dies with the game (and optionally with the round)
+function later(fn, ms, sameRound) {
+  const g = S.gameId, r = S.round;
+  const h = setTimeout(() => {
+    if (g !== S.gameId) return;
+    if (sameRound && r !== S.round) return;
+    fn();
+  }, ms);
+  S.pending.push(h);
+  return h;
+}
+
+/* ---------- sound ---------- */
+let AC = null, muted = false;
+try { muted = localStorage.getItem('dnr-muted') === '1'; } catch (e) { /* storage blocked */ }
+function ac() {
+  if (!AC) {
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    try { AC = new C(); } catch (e) { return null; }
+  }
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+function tone(f, dur, type, vol, when, f2) {
+  if (muted) return;
+  const c = ac(); if (!c) return;
+  const t = c.currentTime + (when || 0);
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type || 'sine';
+  o.frequency.setValueAtTime(f, t);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol || 0.1, t + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t + dur + 0.05);
+}
+const sfx = {
+  ding() { tone(988, .16, 'triangle', .16); tone(1319, .4, 'triangle', .14, .11); },
+  buzz() { tone(98, .6, 'sawtooth', .09); tone(104, .6, 'square', .05); },
+  tick() { tone(1500, .04, 'square', .03); },
+  lock() { tone(440, .09, 'square', .05); tone(660, .12, 'square', .04, .06); },
+  boing() { tone(220, .25, 'triangle', .12, 0, 880); },
+  glitch() { for (let k = 0; k < 6; k++) tone(200 + Math.random() * 1600, .05, 'square', .04, k * .05); },
+  thud() { tone(80, .25, 'sine', .25, 0, 40); },
+  jingle() { [659, 784, 988, 784, 1319].forEach((f, k) => tone(f, .16, 'square', .05, k * .12)); },
+  drumroll() { for (let k = 0; k < 24; k++) tone(140 + (k % 2) * 8, .06, 'triangle', .07, k * .07); },
+  fanfare() { [523, 659, 784].forEach((f, k) => tone(f, .22, 'triangle', .14, k * .13)); tone(1047, 1.1, 'triangle', .15, .42); tone(784, 1.1, 'triangle', .08, .42); }
+};
+function renderMute() {
+  el.mute.textContent = muted ? '🔇' : '🔊';
+  el.mute.setAttribute('aria-label', muted ? 'Unmute sound' : 'Mute sound');
+  el.mute.setAttribute('aria-pressed', String(muted));
+}
+
+/* ---------- confetti ---------- */
+const cv = $('#confetti'), cx = cv.getContext('2d');
+let bits = [], confettiRaf = 0;
+const reducedMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function sizeCanvas() {
+  const d = window.devicePixelRatio || 1;
+  cv.width = innerWidth * d; cv.height = innerHeight * d;
+  cx.setTransform(d, 0, 0, d, 0, 0);
+}
+function confetti(n, originY) {
+  if (reducedMotion()) return;
+  if (!confettiRaf) sizeCanvas();
+  const colors = ['#F6B92B', '#E8591A', '#E0323C', '#A7C83A', '#FFF1D6'];
+  for (let k = 0; k < n; k++) {
+    bits.push({
+      x: innerWidth / 2 + (Math.random() - .5) * innerWidth * .5, y: innerHeight * originY,
+      vx: (Math.random() - .5) * 13, vy: -(Math.random() * 11 + 4),
+      s: Math.random() * 7 + 5, c: colors[k % colors.length],
+      a: Math.random() * 6.28, va: (Math.random() - .5) * .35, t: 0
+    });
+  }
+  if (!confettiRaf) confettiRaf = requestAnimationFrame(stepConfetti);
+}
+function stepConfetti() {
+  cx.clearRect(0, 0, innerWidth, innerHeight);
+  for (const p of bits) {
+    p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; p.t++;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a);
+    cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+    cx.restore();
+  }
+  bits = bits.filter(p => p.y < innerHeight + 30 && p.t < 420);
+  if (bits.length) confettiRaf = requestAnimationFrame(stepConfetti);
+  else { confettiRaf = 0; cx.clearRect(0, 0, innerWidth, innerHeight); }
+}
+
+/* ---------- marquee bulbs ---------- */
+function layoutBulbs() {
+  const m = $('#marquee'), box = $('#bulbs');
+  if (!m.offsetWidth) return;
+  const inset = 11, gap = 21;
+  const W = m.offsetWidth - inset * 2, H = m.offsetHeight - inset * 2;
+  const nx = Math.max(2, Math.round(W / gap)), ny = Math.max(2, Math.round(H / gap));
+  const pts = [];
+  for (let i = 0; i < nx; i++) pts.push([inset + W * i / nx, inset]);
+  for (let i = 0; i < ny; i++) pts.push([inset + W, inset + H * i / ny]);
+  for (let i = 0; i < nx; i++) pts.push([inset + W - W * i / nx, inset + H]);
+  for (let i = 0; i < ny; i++) pts.push([inset, inset + H - H * i / ny]);
+  box.innerHTML = pts.map(([x, y]) => `<i class="bulb" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px"></i>`).join('');
+}
+
+/* ---------- screens & host ---------- */
+function show(name) {
+  Object.entries(el.screens).forEach(([k, s]) => s.classList.toggle('active', k === name));
+  document.body.dataset.screen = name;
+  window.scrollTo(0, 0);
+}
+function say(text) {
+  el.host.textContent = text;
+  el.host.classList.remove('pop');
+  void el.host.offsetWidth;
+  el.host.classList.add('pop');
+}
+function btn(label, cls, fn) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = cls; b.textContent = label;
+  b.addEventListener('click', fn);
+  return b;
+}
+function setAfter(buttons) {
+  el.after.replaceChildren(...buttons);
+  const primary = buttons.find(b => b.classList.contains('go')) || buttons[0];
+  if (primary) primary.focus({ preventScroll: true });
+}
+
+/* ---------- timer ---------- */
+function startTimer(sec, mode) {
+  cancelAnimationFrame(T.raf);
+  Object.assign(T, { duration: sec, remaining: sec, mode: mode || 'normal', running: true, last: performance.now(), shown: null });
+  renderTimer();
+  T.raf = requestAnimationFrame(tick);
+}
+function tick(now) {
+  if (!T.running) return;
+  const dt = Math.min(0.25, (now - T.last) / 1000);
+  T.last = now;
+  T.remaining = Math.max(0, T.remaining - dt);
+  renderTimer();
+  if (T.remaining <= 0) {
+    T.running = false;
+    if (S.adOpen) return; // dealt with when the ad closes
+    onTimeout();
+    return;
+  }
+  T.raf = requestAnimationFrame(tick);
+}
+function pauseTimer() { T.running = false; cancelAnimationFrame(T.raf); }
+function resumeTimer() {
+  if (!S.accepting || T.running || T.remaining <= 0) return;
+  T.running = true; T.last = performance.now();
+  T.raf = requestAnimationFrame(tick);
+}
+function stopTimer() { T.running = false; cancelAnimationFrame(T.raf); }
+function renderTimer() {
+  let shown, frac;
+  if (T.mode === 'clock') {
+    // professionally calibrated
+    shown = T.remaining > 2 ? Math.ceil(T.remaining) + 5 : Math.ceil(T.remaining);
+    frac = (T.remaining > 2 ? T.remaining + 5 : T.remaining) / 10;
+  } else {
+    shown = Math.ceil(T.remaining);
+    frac = T.remaining / T.duration;
+  }
+  el.tFill.style.transform = `scaleX(${Math.max(0, Math.min(1, frac))})`;
+  el.tNum.textContent = shown;
+  if (S.adOpen) el.adTimer.textContent = Math.ceil(T.remaining);
+  if (shown !== T.shown) {
+    T.shown = shown;
+    el.clock.classList.toggle('danger', shown <= 3);
+    if (T.running && shown <= 3 && shown > 0) sfx.tick();
+  }
+}
+
+/* ---------- board ---------- */
+function renderLadder() {
+  el.ladder.innerHTML = LADDER.map((amt, i) => {
+    const o = S.outcomes[i];
+    const cls = [i === S.round && !o ? 'current' : '', o === 'right' ? 'won' : '', o && o !== 'right' ? 'lost' : ''].filter(Boolean).join(' ');
+    const mark = o === 'right' ? '✓' : (o ? '✗' : '');
+    return `<li class="${cls}"><span class="n">${i + 1}</span><span class="amt">${money(amt)}</span><span class="mark" aria-hidden="true">${mark}</span></li>`;
+  }).reverse().join('');
+}
+function renderBank() { el.bank.textContent = money(S.bank); }
+function setLifelines(on) {
+  el.lifeBtns.forEach(b => { b.disabled = !on || !!S.used[b.dataset.l]; });
+  el.walk.disabled = !on;
+}
+function lockAnswers() {
+  el.answers.classList.add('locked');
+  el.ans.forEach(b => { b.disabled = true; });
+  el.secret.disabled = true;
+}
+
+/* ---------- rounds ---------- */
+function renderRound(i) {
+  S.round = i;
+  S.removed = new Set();
+  S.dodges = 0;
+  const R = ROUNDS[i];
+  el.qMeta.textContent = `Question ${i + 1} of 10, for ${money(LADDER[i])}`;
+  el.qText.textContent = R.q;
+  el.qText.className = '';
+  el.qFine.textContent = '';
+  el.answers.classList.remove('locked');
+  el.ans.forEach((b, j) => {
+    b.className = 'ans';
+    b.disabled = false;
+    b.style.transform = '';
+    b.dataset.x = '0'; b.dataset.y = '0';
+    $('.txt', b).textContent = R.a[j];
+  });
+  if (R.rig === 'dodge') el.ans[R.correct].classList.add('dodger');
+  el.secret.hidden = R.rig !== 'final';
+  el.secret.className = 'secret';
+  el.secret.disabled = false;
+  el.after.replaceChildren();
+  renderLadder();
+  say(R.intro);
+  S.accepting = true;
+  setLifelines(true);
+  startTimer(R.time, R.rig === 'clock' ? 'clock' : 'normal');
+  if (R.rig === 'adbreak') S.adTimeout = later(openAd, 1400, true);
+}
+
+function onAnswer(i) {
+  if (!S.accepting || S.removed.has(i) || S.modalOpen || S.adOpen) return;
+  if (performance.now() < S.ignoreUntil) return;
+  const R = ROUNDS[S.round];
+  if (R.rig === 'dodge' && i === R.correct && S.dodges < MAX_DODGES) { dodge(); return; }
+  lockIn(i);
+}
+
+function lockIn(i) {
+  const R = ROUNDS[S.round];
+  S.accepting = false;
+  clearTimeout(S.adTimeout);
+  stopTimer();
+  setLifelines(false);
+  lockAnswers();
+  el.ans[i].classList.add('picked');
+  sfx.lock();
+  if (R.rig === 'sure') { later(() => confirmChain(i, 0), 350, true); return; }
+  if (R.rig === 'final') {
+    say("Locking it in. Let's see…");
+    sfx.drumroll();
+    later(() => finalAnswer(i), 1900, true);
+    return;
+  }
+  later(() => resolve(i), 950, true);
+}
+
+function resolve(i) {
+  const R = ROUNDS[S.round];
+  if (R.rig === 'goalpost') { goalpost(i); return; }
+  verdict(i, i === R.correct);
+}
+
+function verdict(i, ok) {
+  const R = ROUNDS[S.round];
+  el.ans[i].classList.remove('picked');
+  el.ans[i].classList.add(ok ? 'right' : 'wrong');
+  if (!ok && R.correct >= 0) el.ans[R.correct].classList.add('right');
+  S.outcomes[S.round] = ok ? 'right' : 'wrong';
+  if (ok) { S.correct++; S.bank = LADDER[S.round]; sfx.ding(); confetti(40, .6); }
+  else sfx.buzz();
+  renderLadder();
+  renderBank();
+  let line = ok ? R.right : ((R.wrongBy && R.wrongBy[i]) || R.wrong);
+  if (!ok && S.removed.has(R.correct)) line += ' It was one of the two we removed, by the way.';
+  say(line);
+  const buttons = [nextButton()];
+  if (R.rig === 'steel' && i === 2) buttons.unshift(argueButton(0));
+  setAfter(buttons);
+}
+
+function nextButton() {
+  const last = S.round === LADDER.length - 2;
+  return btn(last ? 'Final question' : 'Next question', 'go', () => renderRound(S.round + 1));
+}
+
+function argueButton(k) {
+  return btn(STEEL_ARGUE[k][0], 'alt', e => {
+    say(STEEL_ARGUE[k][1]);
+    const b = e.currentTarget;
+    if (k + 1 < STEEL_ARGUE.length) b.replaceWith(argueButton(k + 1));
+    else b.remove();
+  });
+}
+
+/* the red button would prefer not to be clicked */
+function maybeDodge(j) {
+  const R = ROUNDS[S.round];
+  if (!S.accepting || R.rig !== 'dodge' || j !== R.correct || S.dodges >= MAX_DODGES || S.modalOpen) return false;
+  dodge();
+  return true;
+}
+function dodge() {
+  const b = el.ans[ROUNDS[S.round].correct];
+  S.dodges++;
+  sfx.boing();
+  if (S.dodges >= MAX_DODGES) {
+    b.style.transform = '';
+    b.dataset.x = '0'; b.dataset.y = '0';
+    $('.txt', b).textContent = 'Red (exhausted)';
+    say(DODGE_LINES[DODGE_LINES.length - 1]);
+    return;
+  }
+  say(DODGE_LINES[(S.dodges - 1) % (DODGE_LINES.length - 1)]);
+  const box = el.answers;
+  const maxX = Math.max(0, box.clientWidth - b.offsetWidth);
+  const maxY = Math.max(0, box.clientHeight - b.offsetHeight);
+  const curX = b.offsetLeft + (+b.dataset.x || 0), curY = b.offsetTop + (+b.dataset.y || 0);
+  const minJump = Math.min(140, (maxX + maxY) / 3);
+  let nx = 0, ny = 0;
+  for (let t = 0; t < 14; t++) {
+    nx = Math.random() * maxX; ny = Math.random() * maxY;
+    if (Math.hypot(nx - curX, ny - curY) > minJump) break;
+  }
+  const dx = Math.round(nx - b.offsetLeft), dy = Math.round(ny - b.offsetTop);
+  b.dataset.x = String(dx); b.dataset.y = String(dy);
+  b.style.transform = `translate(${dx}px, ${dy}px)`;
+}
+
+/* the question is subject to change */
+function goalpost(i) {
+  const R = ROUNDS[S.round];
+  el.qText.classList.add('glitch');
+  sfx.glitch();
+  later(() => {
+    el.qText.textContent = `Which of these is NOT ${R.not[i]}?`;
+    el.qText.classList.remove('glitch');
+    el.ans[i].classList.remove('picked');
+    el.ans[i].classList.add('wrong');
+    S.outcomes[S.round] = 'wrong';
+    sfx.buzz();
+    renderLadder();
+    say("Ooh, so close! We updated the question while you were answering. It's in the terms and conditions.");
+    later(() => { el.qFine.textContent = '*The terms and conditions were also updated.'; }, 1500, true);
+    setAfter([nextButton()]);
+  }, 550, true);
+}
+
+/* are you sure? */
+function confirmChain(i, k) {
+  if (k >= SURE.length) { verdict(i, i === ROUNDS[S.round].correct); return; }
+  say(SURE[k][0]);
+  setAfter([btn(SURE[k][1], 'go', () => { sfx.lock(); confirmChain(i, k + 1); })]);
+}
+
+/* a pure test of skill */
+function finalAnswer(i) {
+  const R = ROUNDS[S.round];
+  const o = pick([0, 1, 2, 3].filter(j => j !== i));
+  el.ans[i].classList.remove('picked');
+  el.ans[i].classList.add('wrong');
+  el.ans[o].classList.add('right');
+  S.outcomes[S.round] = 'wrong';
+  sfx.buzz();
+  renderLadder();
+  say(`Ooh! So close! I was thinking of ${R.a[o]}.` + (S.removed.has(o) ? ' One of the ones we removed. Unlucky.' : ''));
+  setAfter([btn('Collect your winnings', 'go', () => showEnd(false))]);
+}
+
+function secretWin() {
+  const R = ROUNDS[S.round];
+  if (!S.accepting || R.rig !== 'final' || S.modalOpen) return;
+  S.accepting = false;
+  stopTimer();
+  setLifelines(false);
+  lockAnswers();
+  el.secret.hidden = false;
+  el.secret.classList.add('found');
+  S.outcomes[S.round] = 'right';
+  S.bank = LADDER[S.round];
+  renderLadder();
+  renderBank();
+  say("Wait. That's not one of the answers. How did you… did you read the source code?! Security!");
+  sfx.fanfare();
+  confetti(160, .45);
+  setAfter([btn('Collect your winnings', 'go', () => showEnd(true))]);
+}
+
+function onTimeout() {
+  if (!S.accepting) return;
+  const R = ROUNDS[S.round];
+  S.accepting = false;
+  clearTimeout(S.adTimeout);
+  setLifelines(false);
+  lockAnswers();
+  if (S.modalOpen) closeModal(true);
+  if (R.correct >= 0 && R.rig !== 'goalpost') el.ans[R.correct].classList.add('right');
+  S.outcomes[S.round] = 'timeout';
+  sfx.buzz();
+  renderLadder();
+  say(R.timeout);
+  if (R.rig === 'final') setAfter([btn('Collect your winnings', 'go', () => showEnd(false))]);
+  else setAfter([nextButton()]);
+}
+
+/* ---------- commercial break ---------- */
+function openAd() {
+  const R = ROUNDS[S.round];
+  if (!S.accepting || R.rig !== 'adbreak') return;
+  if (S.modalOpen) closeModal(true);
+  S.adOpen = true;
+  el.ad.hidden = false;
+  el.adTimer.textContent = Math.ceil(T.remaining);
+  el.skip.disabled = true;
+  sfx.jingle();
+  let n = 5;
+  el.skip.textContent = `Skip ad in ${n}`;
+  clearInterval(S.adInt);
+  const g = S.gameId;
+  S.adInt = setInterval(() => {
+    if (g !== S.gameId || !S.adOpen) { clearInterval(S.adInt); return; }
+    n--;
+    if (n > 0) el.skip.textContent = `Skip ad in ${n}`;
+    else if (n === 0) el.skip.textContent = 'Skip ad in 30';
+    else if (n <= -2) {
+      el.skip.textContent = 'Skip ad';
+      el.skip.disabled = false;
+      el.skip.focus({ preventScroll: true });
+      clearInterval(S.adInt);
+    }
+  }, 1000);
+}
+function closeAd() {
+  if (!S.adOpen) return;
+  S.adOpen = false;
+  clearInterval(S.adInt);
+  el.ad.hidden = true;
+  if (!S.accepting) return;
+  T.remaining = Math.max(T.remaining, 1.5);
+  renderTimer();
+  say("And we're back! The timer kept running during the commercial. You have about one second.");
+  resumeTimer();
+}
+
+/* ---------- lifelines ---------- */
+function openModal(html, closeLabel, after) {
+  if (S.accepting) pauseTimer();
+  S.modalOpen = true;
+  S.modalToken++;
+  el.modalBody.innerHTML = html;
+  el.modalClose.textContent = closeLabel || 'OK';
+  S.modalAfter = after || null;
+  el.modal.hidden = false;
+  el.modalClose.focus({ preventScroll: true });
+  return S.modalToken;
+}
+function closeModal(silent) {
+  if (!S.modalOpen) return;
+  S.modalOpen = false;
+  el.modal.hidden = true;
+  const fn = S.modalAfter;
+  S.modalAfter = null;
+  if (!silent && fn) fn();
+  resumeTimer();
+}
+function inModal(tok, fn) { if (S.modalOpen && S.modalToken === tok) fn(); }
+
+function useLifeline(kind) {
+  if (!S.accepting || S.used[kind] || S.modalOpen || S.adOpen) return;
+  S.used[kind] = true;
+  const b = el.lifeBtns.find(x => x.dataset.l === kind);
+  b.classList.add('used');
+  b.disabled = true;
+  sfx.lock();
+  const R = ROUNDS[S.round];
+
+  if (kind === 'fifty') {
+    const live = [0, 1, 2, 3].filter(j => !S.removed.has(j));
+    const out = [];
+    if (R.correct >= 0 && live.includes(R.correct)) out.push(R.correct); // as promised
+    for (const j of shuffle(live.filter(j => !out.includes(j)))) { if (out.length >= 2) break; out.push(j); }
+    out.forEach(j => {
+      S.removed.add(j);
+      el.ans[j].classList.add('removed');
+      el.ans[j].disabled = true;
+      el.ans[j].style.transform = '';
+    });
+    say(R.rig === 'dodge'
+      ? 'Two answers removed, as promised. Oh no, the red button left. It does that.'
+      : 'Two answers removed, as promised. We never said which two.');
+    return;
+  }
+
+  if (kind === 'audience') {
+    const live = [0, 1, 2, 3].filter(j => !S.removed.has(j));
+    const wrongs = live.filter(j => j !== R.correct);
+    const g = wrongs.length ? pick(wrongs) : pick(live);
+    const rows = R.a.map((txt, j) => {
+      const pct = j === g ? 100 : 0;
+      return `<div class="poll-row"><span>${'ABCD'[j]}</span><span class="poll-bar"><span style="--w:${pct}%"></span></span><span class="poll-pct">${pct}%</span></div>`;
+    }).join('');
+    openModal(
+      `<h3 class="m-title">Poll the audience</h3><div class="poll">${rows}</div>` +
+      `<p class="m-note">Audience size: 1 (Gary, the host's cousin).<br>Gary's comment: “idk lol”</p>`,
+      'Thanks, Gary',
+      () => say('The audience has spoken. The audience is Gary.')
+    );
+    return;
+  }
+
+  if (kind === 'friend') {
+    const tok = openModal(
+      `<h3 class="m-title">Call a friend</h3><p class="call" id="callLine">Calling your smartest friend…</p>`,
+      'Hang up',
+      () => say('Great friend. Very helpful.')
+    );
+    later(() => inModal(tok, () => { $('#callLine').textContent = 'Ring… ring…'; }), 1100);
+    later(() => inModal(tok, () => { $('#callLine').textContent = "“Hi, we've been trying to reach you about your car's extended warranty.”"; }), 2500);
+    return;
+  }
+
+  if (kind === 'ai') {
+    const tok = openModal(
+      `<h3 class="m-title">Ask an AI</h3><p class="ai" id="aiLine">Thinking…</p><p class="m-note" id="aiNote"></p>`,
+      'Thanks, I guess',
+      aiAftermath
+    );
+    later(() => inModal(tok, () => { $('#aiLine').textContent = "“You're absolutely right!”"; }), 1200);
+    later(() => inModal(tok, () => { $('#aiNote').textContent = '“I also deleted the question so all the tests pass. ✅”'; }), 2400);
+  }
+}
+function aiAftermath() {
+  if (!S.accepting) return;
+  el.qText.classList.add('struck');
+  say('Hold on. The AI deleted the question.');
+  later(() => {
+    el.qText.classList.remove('struck');
+    if (S.accepting) say('Our producers restored the question. Please stop letting the AI touch things.');
+  }, 1600, true);
+}
+
+function walkAway() {
+  if (!S.accepting) return;
+  const k = Math.min(S.walk, WALK.length - 1);
+  S.walk++;
+  say(WALK[k][0]);
+  el.walk.textContent = WALK[k][1];
+  sfx.thud();
+}
+
+/* ---------- the end ---------- */
+function showEnd(won) {
+  stopTimer();
+  S.accepting = false;
+  S.won = won;
+  const used = Object.values(S.used).filter(Boolean).length;
+  let rows, total, totalLabel, foot;
+  if (won) {
+    $('#endTitle').textContent = 'You actually won $1,000,000!';
+    $('#endSub').textContent = "Rigby is in shambles. Gary is crying. Legal is reviewing the tape. You read the source code, didn't you?";
+    rows = [
+      ['Gross winnings', 1000000],
+      ['Federal taxes', -370000],
+      ['State taxes', -133000],
+      ["Host's emotional damages", -400000],
+      ["Gary's Discount Lawyers", -96999.63]
+    ];
+    totalLabel = 'Take-home';
+    foot = "That's $0.37 more than anyone has ever won on this show. Paid in exposure.";
+  } else {
+    S.bank = 0;
+    renderBank();
+    $('#endTitle').textContent = 'So close — you lost!';
+    $('#endSub').textContent = `You got ${S.correct} of 9 right before the final question, which is impressive for a game that is not rigged. Losing the final question means losing everything. That rule was added just now.`;
+    rows = [
+      ['Winnings', 0],
+      ['Participation fee', -5],
+      ['Studio lighting', -12],
+      ['Applause rental', -8.5],
+      ["Host's hair maintenance", -40]
+    ];
+    if (used) rows.push([`Lifelines used (${used} × $2, Gary insists)`, -2 * used]);
+    rows.push(['Vibes surcharge', -3.5], ['Convenience fee', -1.99], ['Fee for the convenience fee', -0.99]);
+    totalLabel = 'You owe us';
+    foot = S.walk >= 3 ? 'Please pay at the exit. The exit is a painting.' : 'Please pay at the exit. The exit is locked.';
+  }
+  total = rows.reduce((s, r) => s + r[1], 0);
+  $('#stmt').innerHTML = rows.map(([l, v], k) =>
+    `<tr style="animation-delay:${(k * 0.12).toFixed(2)}s"><td>${esc(l)}</td><td>${cents(v)}</td></tr>`
+  ).join('') +
+    `<tr class="total ${won ? 'good' : 'bad'}" style="animation-delay:${(rows.length * 0.12 + 0.2).toFixed(2)}s"><td>${totalLabel}</td><td>${cents(Math.abs(total))}</td></tr>`;
+  $('#stmtFoot').textContent = foot;
+  $('#endDare').hidden = won;
+  show('end');
+  if (won) { sfx.fanfare(); confetti(220, .3); }
+  else sfx.buzz();
+}
+
+function appeal() {
+  if (S.won) {
+    openModal(
+      `<h3 class="m-title">Appeal filed by Rigby Fairley</h3>` +
+      `<dl class="case"><dt>Case</dt><dd>Definitely Not Rigged™ v. You</dd>` +
+      `<dt>Complaint</dt><dd>“They read the source code.”</dd>` +
+      `<dt>Judge</dt><dd>Rigby Fairley (recused, reluctantly)</dd></dl>` +
+      `<p class="finding">Unfortunately, reading the source code is legal.</p>` +
+      `<p class="verdict good">Win upheld</p>`,
+      'Nice'
+    );
+    return;
+  }
+  openModal(
+    `<h3 class="m-title">Official fairness investigation</h3>` +
+    `<dl class="case"><dt>Case</dt><dd>You v. Definitely Not Rigged™</dd>` +
+    `<dt>Investigator</dt><dd>Rigby Fairley</dd>` +
+    `<dt>Judge</dt><dd>Rigby Fairley</dd>` +
+    `<dt>Key witness</dt><dd>Gary (cousin)</dd>` +
+    `<dt>Duration</dt><dd>0.4 seconds</dd></dl>` +
+    `<p class="finding">We investigated ourselves and found no wrongdoing.</p>` +
+    `<p class="verdict">Not rigged</p>` +
+    `<p class="m-note">Appeal denied. This ruling is final, and so was the last one.</p>`,
+    'Accept ruling'
+  );
+}
+
+function startGame() {
+  S.gameId++;
+  S.pending.forEach(clearTimeout);
+  S.pending = [];
+  clearInterval(S.adInt);
+  if (S.modalOpen) closeModal(true);
+  S.adOpen = false;
+  el.ad.hidden = true;
+  Object.assign(S, {
+    round: 0, bank: 0, correct: 0, accepting: false, used: {}, removed: new Set(),
+    outcomes: [], dodges: 0, walk: 0, keys: '', won: false
+  });
+  el.lifeBtns.forEach(b => b.classList.remove('used'));
+  el.walk.textContent = '🚪 Walk away';
+  renderBank();
+  show('game');
+  renderRound(0);
+}
+
+/* ---------- wiring ---------- */
+el.ans.forEach((b, j) => {
+  b.addEventListener('click', () => onAnswer(j));
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') maybeDodge(j); });
+  b.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' && maybeDodge(j)) {
+      e.preventDefault();
+      S.ignoreUntil = performance.now() + 450;
+    }
+  });
+});
+el.secret.addEventListener('click', secretWin);
+el.lifeBtns.forEach(b => b.addEventListener('click', () => useLifeline(b.dataset.l)));
+el.walk.addEventListener('click', walkAway);
+el.skip.addEventListener('click', closeAd);
+el.modalClose.addEventListener('click', () => closeModal());
+el.modal.addEventListener('click', e => { if (e.target === el.modal) closeModal(); });
+el.mute.addEventListener('click', () => {
+  muted = !muted;
+  try { localStorage.setItem('dnr-muted', muted ? '1' : '0'); } catch (e) { /* fine */ }
+  renderMute();
+});
+$('#startBtn').addEventListener('click', () => { ac(); startGame(); });
+$('#againBtn').addEventListener('click', startGame);
+$('#appealBtn').addEventListener('click', appeal);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && S.modalOpen) { closeModal(); return; }
+  if (e.key && e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    S.keys = (S.keys + e.key.toLowerCase()).slice(-5);
+    if (S.keys === 'unrig') secretWin();
+  }
+});
+window.addEventListener('resize', () => { layoutBulbs(); if (confettiRaf) sizeCanvas(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutBulbs);
+
+layoutBulbs();
+renderMute();
+renderLadder();
+if (!RIGGED) console.warn('Something is wrong. The game appears to be fair.');
+console.log('%cDefinitely Not Rigged™', 'font: 700 20px Georgia, serif; color: #F6B92B; background: #2B0F2E; padding: 6px 12px; border-radius: 6px;');
+console.log('Looking for evidence? There is none. Unless you count the invisible fifth answer on the final question. Which you should not.');
+})();
+</script>
+</body>
+</html>
