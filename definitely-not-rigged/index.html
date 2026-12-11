@@ -122,6 +122,14 @@ body[data-screen="title"] .bar-logo,body[data-screen="title"] .bank{visibility:h
 #qText.struck{text-decoration:line-through;text-decoration-thickness:3px;opacity:.5}
 @keyframes glitch{0%{transform:translate(-3px,1px);text-shadow:3px 0 var(--tomato),-3px 0 var(--lime)}40%{transform:translate(3px,-2px);text-shadow:-3px 0 var(--tomato),3px 0 var(--lime)}80%{transform:translate(-1px,2px);opacity:.6}100%{transform:none;text-shadow:none}}
 .qfine{margin:6px 0 0;font-size:13px;color:rgba(255,241,214,.7);min-height:1.2em}
+.qcard.has-img{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"meta meta" "text fig" "fine fig";column-gap:20px;align-items:start}
+.qcard.has-img .qmeta{grid-area:meta}
+.qcard.has-img #qText{grid-area:text}
+.qcard.has-img .qfine{grid-area:fine}
+.qfig{grid-area:fig;margin:14px 4px 0 0;text-align:center}
+.qfig img{display:block;width:200px;height:250px;object-fit:cover;border:6px solid var(--cream);border-radius:4px;background:#4C1848;color:var(--cream);font-size:13px;box-shadow:0 10px 24px rgba(0,0,0,.45);transform:rotate(2deg)}
+.qfig figcaption{max-width:200px;margin-top:10px;font-size:11.5px;line-height:1.35;color:rgba(255,241,214,.65)}
+.qfig figcaption a{color:inherit}
 
 .answers{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:36px}
 .ans{position:relative;display:flex;align-items:center;gap:12px;min-height:62px;padding:12px 16px;text-align:left;border-radius:14px;background:var(--cream);color:var(--plum);font-weight:700;font-size:19px;line-height:1.2;box-shadow:0 5px 0 #CDAE7E;transition:transform .14s ease,box-shadow .14s ease,background-color .2s,opacity .2s}
@@ -230,6 +238,10 @@ body[data-screen="title"] .bar-logo,body[data-screen="title"] .bank{visibility:h
 @media (max-width:560px){
   body{font-size:16px}
   .clock{flex:1 1 100%}
+  .qcard.has-img{column-gap:12px}
+  .qcard.has-img #qText{font-size:19px}
+  .qfig img{width:136px;height:170px;border-width:4px}
+  .qfig figcaption{max-width:136px;font-size:10.5px}
   .answers{grid-template-columns:1fr;gap:10px}
   .ans{min-height:56px;font-size:18px}
   .avatar{width:50px;height:50px;font-size:28px}
@@ -298,6 +310,10 @@ body[data-screen="title"] .bar-logo,body[data-screen="title"] .bank{visibility:h
         </div>
         <h2 id="qText"></h2>
         <p class="qfine" id="qFine"></p>
+        <figure class="qfig" id="qFig" hidden>
+          <img id="qImg" alt="" width="200" height="250" decoding="async">
+          <figcaption id="qCap"></figcaption>
+        </figure>
       </div>
       <div class="answers" id="answers">
         <button type="button" class="ans"><span class="key">A</span><span class="txt"></span></button>
@@ -441,9 +457,15 @@ const ROUNDS = [
   },
   {
     rig: 'civilian', time: 15,
-    q: 'A guy in Army-style camo, a plate carrier, and a rifle is guarding plutonium at the Savannah River Site. Civilian or military?',
+    q: 'This photo was taken at the Savannah River Site. Civilian or military?',
+    img: {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Protective_Forces_Live_Fire_Shoot_House_Training_at_Savannah_River_Site.jpg/500px-Protective_Forces_Live_Fire_Shoot_House_Training_at_Savannah_River_Site.jpg',
+      alt: 'A man in camouflage with a rifle and a tactical vest',
+      credit: 'Savannah River Site',
+      page: 'https://commons.wikimedia.org/wiki/File:Protective_Forces_Live_Fire_Shoot_House_Training_at_Savannah_River_Site.jpg'
+    },
     a: ['Military', 'Civilian', 'Mall cop', 'Airsoft guy'], correct: 1,
-    intro: 'A visual identification question. Without the visual. Out of fairness.',
+    intro: 'A visual identification question. Our lawyers made us tell you where the photo was taken.',
     right: "Correct! He's a Department of Energy protective force officer, hired through a private contractor. A civilian. You're officially smarter than a certain AI. 🗿",
     wrong: "Wrong! He works for a Department of Energy contractor, so he's a civilian. Same department that sets refrigerator efficiency standards. Don't feel bad, a certain AI fell for this too. 🗿",
     timeout: "Time's up! Civilian. Department of Energy contractor. A certain AI timed out on this one too. 🗿"
@@ -504,6 +526,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const el = {
   screens: { title: $('#title'), game: $('#game'), end: $('#end') },
   host: $('#hostText'), qMeta: $('#qMeta'), qText: $('#qText'), qFine: $('#qFine'),
+  qCard: $('.qcard'), qFig: $('#qFig'), qImg: $('#qImg'), qCap: $('#qCap'),
   clock: $('#clock'), tNum: $('#timerNum'), tFill: $('#timerFill'),
   answers: $('#answers'), ans: $$('#answers .ans'), secret: $('#secretE'),
   after: $('#after'), lifeBtns: $$('.life[data-l]'), walk: $('#walkBtn'),
@@ -729,6 +752,16 @@ function renderRound(i) {
   el.qText.textContent = R.q;
   el.qText.className = '';
   el.qFine.textContent = '';
+  if (R.img) {
+    el.qImg.src = R.img.src;
+    el.qImg.alt = R.img.alt;
+    el.qCap.innerHTML = `Photo: ${esc(R.img.credit)}, via <a href="${esc(R.img.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+    el.qFig.hidden = false;
+    el.qCard.classList.add('has-img');
+  } else {
+    el.qFig.hidden = true;
+    el.qCard.classList.remove('has-img');
+  }
   el.answers.classList.remove('locked');
   el.ans.forEach((b, j) => {
     b.className = 'ans';
@@ -747,6 +780,14 @@ function renderRound(i) {
   S.accepting = true;
   setLifelines(true);
   startTimer(R.time, R.rig === 'clock' ? 'clock' : 'normal');
+  if (R.img && !el.qImg.complete) {
+    // the clock waits for the photo (up to 4 seconds). out of fairness.
+    pauseTimer();
+    const go = () => { if (S.round === i && S.accepting && !S.modalOpen && !S.adOpen) resumeTimer(); };
+    el.qImg.addEventListener('load', go, { once: true });
+    el.qImg.addEventListener('error', go, { once: true });
+    later(go, 4000, true);
+  }
   if (R.rig === 'adbreak') S.adTimeout = later(openAd, 1400, true);
 }
 
@@ -1159,6 +1200,7 @@ function startGame() {
   });
   el.lifeBtns.forEach(b => b.classList.remove('used'));
   el.walk.textContent = '🚪 Walk away';
+  ROUNDS.forEach(r => { if (r.img) { const im = new Image(); im.src = r.img.src; } }); // preload photos
   renderBank();
   show('game');
   renderRound(0);
